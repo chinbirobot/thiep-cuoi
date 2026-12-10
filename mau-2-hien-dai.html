@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiệp cưới</title>
+<meta property="og:title" content="We're getting married — Thiệp mời cưới">
+<meta property="og:image" content="images/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&family=Be+Vietnam+Pro:wght@300;400;500&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--bg:#f6f3ee;--ink:#2b2826;--main:#2b2826;--accent:#a08670;--soft:#fff;--btn-ink:#fff}
+body{font-family:"Be Vietnam Pro",sans-serif;font-weight:300;font-size:15px}
+h2,.serif{font-family:"Noto Serif Display",serif;font-weight:300}
+h2{font-size:28px;margin:0 0 4px;letter-spacing:.02em}
+.label{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent)}
+.rule{width:1px;height:48px;background:var(--accent);margin:18px auto;opacity:.6}
+
+/* mở thiệp: ảnh toàn màn hình */
+#opener{background:#111 center 20%/cover;color:#fff;align-items:flex-end;padding:0 24px 12vh}
+#opener::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.65))}
+#opener .inner{position:relative;text-align:center;width:100%}
+#opener .serif{font-size:36px;line-height:1.1;font-style:italic}
+#opener .btn{background:#fff;color:#111;border-color:#fff;margin-top:22px}
+
+.hero{padding:0}
+.hero img{width:100%;height:100svh;max-height:880px;object-fit:cover;object-position:center 18%}
+.hero-text{padding:40px 24px 12px}
+.hero-text .names{font-family:"Noto Serif Display",serif;font-size:40px;line-height:1.15;margin:12px 0}
+.hero-text .names i{font-size:30px;color:var(--accent);display:block;margin:4px 0}
+.hero-text .when{letter-spacing:.3em;font-size:14px}
+
+.intro p{max-width:400px;margin:0 auto}
+.person{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;text-align:left}
+.person img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 12%;filter:grayscale(.15)}
+.person .nm{font-family:"Noto Serif Display",serif;font-size:24px;margin-top:10px;line-height:1.2}
+.person small{display:block;color:var(--accent);letter-spacing:.2em;font-size:10px;text-transform:uppercase}
+.person .par{font-size:13px;opacity:.75;margin-top:6px}
+
+.date-block{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:20px;font-family:"Noto Serif Display",serif}
+.date-block .d{font-size:58px;line-height:1;font-weight:300;padding:0 22px;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.date-block div{font-size:18px;letter-spacing:.1em}
+.event{background:#fff;border-radius:0;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.event-title{font-family:"Noto Serif Display",serif;font-size:28px;font-weight:400;color:var(--ink)}
+.cd-box{border-radius:0;background:#fff}
+.cd-box b{font-family:"Noto Serif Display",serif;font-weight:400}
+#album .ph,.gift,#map{border-radius:0}
+.gift{background:#fff}
+.gift h4{font-family:"Noto Serif Display",serif;font-size:22px;font-weight:400}
+.outro{padding:0}
+.outro img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%}
+.outro .txt{position:absolute;inset:auto 0 0;padding:40px 24px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.outro .serif{font-size:40px;font-style:italic}
+</style>
+</head>
+<body>
+<div id="opener" data-w-bg="coverPhoto">
+  <div class="inner">
+    <div class="label" style="color:#eee">Thân mời</div>
+    <div class="serif" data-guest="Bạn"></div>
+    <div style="margin-top:10px;letter-spacing:.3em;font-size:13px">ĐẾN DỰ LỄ CƯỚI CỦA CHÚNG MÌNH</div>
+    <button class="btn" data-open>Mở thiệp</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <img data-w-src="coverPhoto" alt="Ảnh cưới">
+    <div class="hero-text">
+      <div class="label">We're getting married</div>
+      <div class="names"><span data-w="first.shortName"></span><i>&amp;</i><span data-w="second.shortName"></span></div>
+      <div class="when" data-date="dots"></div>
+    </div>
+  </section>
+
+  <section class="intro reveal">
+    <div class="rule" style="margin-top:0"></div>
+    <p class="serif" style="font-size:22px;font-style:italic" data-w="quote"></p>
+    <div class="person">
+      <div><img data-w-src="first.photo" alt=""><small data-w="first.role"></small><div class="nm" data-w="first.name"></div><div class="par" data-w-lines="first.parentsLines"></div><div class="par" data-w="first.hometown"></div></div>
+      <div><img data-w-src="second.photo" alt=""><small data-w="second.role"></small><div class="nm" data-w="second.name"></div><div class="par" data-w-lines="second.parentsLines"></div><div class="par" data-w="second.hometown"></div></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="label">Save the date</div>
+    <h2>Trân trọng kính mời</h2>
+    <div class="serif" style="font-size:30px;font-style:italic;color:var(--accent)" data-guest="Bạn và người thương"></div>
+    <p>tới dự buổi tiệc chung vui cùng gia đình chúng tôi</p>
+    <div class="date-block">
+      <div data-date="weekday"></div>
+      <div class="d" data-date="day"></div>
+      <div>Tháng <span data-date="month"></span><br><span data-date="year"></span></div>
+    </div>
+    <p style="margin-top:14px">Vào lúc <b data-date="time"></b> · <span data-w="lunarDate"></span></p>
+    <div id="calendar"></div>
+    <div id="countdown"></div>
+    <a class="btn btn-ghost btn-sm" data-gcal>+ Thêm vào lịch</a>
+  </section>
+
+  <section>
+    <div class="label">Wedding events</div>
+    <h2>Sự kiện cưới</h2>
+    <div id="events"></div>
+  </section>
+
+  <section>
+    <div class="label">Gallery</div>
+    <h2>Khoảnh khắc</h2>
+    <div id="album"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="label">RSVP</div>
+    <h2>Bạn sẽ đến chứ?</h2>
+    <p>Hãy cho chúng mình biết để chuẩn bị chỗ ngồi chu đáo nhé.</p>
+    <a class="btn" data-rsvp>Xác nhận tham dự</a>
+    <div id="map"></div>
+  </section>
+
+  <section>
+    <div class="label">Gift</div>
+    <h2>Gửi quà mừng</h2>
+    <div id="gifts"></div>
+  </section>
+
+  <section class="outro">
+    <img src="images/a10.jpg" alt="">
+    <div class="txt"><div class="serif">Thank you</div><div style="letter-spacing:.2em;font-size:13px">RẤT HÂN HẠNH ĐƯỢC ĐÓN TIẾP</div></div>
+  </section>
+</main>
+<button id="music-btn" hidden aria-label="Bật/tắt nhạc">♪</button>
+<script src="config.js"></script>
+<script src="assets/common.js"></script>
+</body>
+</html>
