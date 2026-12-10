@@ -187,6 +187,19 @@
   function playMusic() { if (audio) audio.play().then(() => mb.classList.add("playing")).catch(() => {}); }
   if (audio && !opener) document.addEventListener("click", function once() { playMusic(); document.removeEventListener("click", once); });
 
+  /* ---------- Tên luôn nằm trên 1 dòng (tự thu nhỏ chữ nếu dài) ---------- */
+  const fitEls = $$(".names, .nm");
+  const fit = () => fitEls.forEach((el) => {
+    el.style.whiteSpace = "nowrap";
+    el.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && size > 12) el.style.fontSize = (size -= 1) + "px";
+  });
+  fit();
+  document.fonts?.ready.then(fit);
+  addEventListener("resize", fit);
+  document.addEventListener("click", (e) => e.target.closest("[data-open]") && setTimeout(fit, 50));
+
   /* ---------- Hiệu ứng hiện dần khi cuộn ---------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.12 });
   $$(".reveal").forEach((el) => io.observe(el));
