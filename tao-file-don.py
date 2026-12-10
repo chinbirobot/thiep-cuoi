@@ -40,9 +40,10 @@ def read(rel):
 OUT.mkdir(exist_ok=True)
 for name in TEMPLATES:
     html = read(name)
-    html = html.replace('<link rel="stylesheet" href="assets/base.css">', "<style>\n" + read("assets/base.css") + "\n</style>")
-    html = html.replace('<script src="config.js"></script>', "<script>\n" + read("config.js") + "\n</script>")
-    html = html.replace('<script src="assets/common.js"></script>', "<script>\n" + read("assets/common.js") + "\n</script>")
+    # đường dẫn có thể kèm ?v=... (chống điện thoại giữ bản cũ)
+    html = re.sub(r'<link rel="stylesheet" href="assets/base\.css(\?v=\d+)?">', lambda m: "<style>\n" + read("assets/base.css") + "\n</style>", html)
+    html = re.sub(r'<script src="config\.js(\?v=\d+)?"></script>', lambda m: "<script>\n" + read("config.js") + "\n</script>", html)
+    html = re.sub(r'<script src="assets/common\.js(\?v=\d+)?"></script>', lambda m: "<script>\n" + read("assets/common.js") + "\n</script>", html)
     # og:image không dùng được ảnh nhúng -> giữ nguyên dòng đó
     lines = [ln if 'property="og:image"' in ln else embed_assets(ln) for ln in html.splitlines(keepends=True)]
     out = OUT / name
