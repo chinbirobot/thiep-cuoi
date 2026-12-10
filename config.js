@@ -37,10 +37,10 @@ window.WEDDING = {
     trai: {
       date: "2026-12-27T11:00",        // giờ tiệc (dùng cho đếm ngược + lịch)
       lunarDate: "Tức ngày 19 tháng 11 năm Bính Ngọ",
-      ceremony: "Lễ Vu Quy",
+      ceremony: "Lễ Thành Hôn",
       events: [
         {
-          title: "Lễ Vu Quy",
+          title: "Lễ Thành Hôn",
           side: "Nhà Trai",
           time: "10:30 — Chủ Nhật, 27/12/2026",
           place: "Tại tư gia nhà trai",

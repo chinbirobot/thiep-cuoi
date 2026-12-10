@@ -20,7 +20,7 @@ Mỗi mẫu có 2 bản, đúng như thiệp giấy:
 
 | Bản | Link | Thứ tự tên | Ngày tiệc | Có gì riêng |
 |---|---|---|---|---|
-| Nhà trai (100 thiệp) | `mau-1-truyen-thong.html` | Hoàng Quản & Thùy An | 11:00 CN 27/12/2026 | Lễ vu quy + tiệc ở Gò Nọi |
+| Nhà trai (100 thiệp) | `mau-1-truyen-thong.html` | Hoàng Quản & Thùy An | 11:00 CN 27/12/2026 | Lễ thành hôn + tiệc ở Gò Nọi |
 | Nhà gái (200 thiệp) | `mau-1-truyen-thong.html?ben=gai` | Thùy An & Hoàng Quản | 09:30 T7 26/12/2026 | Lễ ăn hỏi + tiệc ở KĐT Danko |
 
 Trong `gui-thiep.html` chọn **Bản thiệp: Nhà trai / Nhà gái** trước khi bấm Tạo link, link sẽ tự đúng bản.
