@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faire-part de mariage</title>
+<meta property="og:title" content="Nous avons la joie de vous inviter à notre mariage">
+<meta property="og:image" content="images/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Dancing+Script:wght@600&family=Be+Vietnam+Pro:wght@300;400;600&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css?v=202612101020">
+<style>
+:root{--bg:#fbf3e6;--ink:#4a1d14;--main:#a3171d;--accent:#c9973f;--soft:#fff9ef;--btn-ink:#fff6e0}
+body{font-family:"Be Vietnam Pro",sans-serif;font-weight:300}
+h2,h3{font-family:"Playfair Display",serif;font-weight:700}
+.script{font-family:"Dancing Script",cursive}
+.gold{color:var(--accent)}
+.hy{font-family:"Noto Serif SC","SimSun",serif;color:var(--accent);line-height:1}
+
+/* phong bì đỏ */
+#opener{background:radial-gradient(circle at 50% 30%,#c4252b,#7d0f14 75%);color:#ffe9b8;flex-direction:column;text-align:center;padding:24px}
+#opener::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(233,190,110,.6);border-radius:6px;pointer-events:none}
+.seal{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#f5d48a,#c9973f);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35);margin:24px auto;animation:beat 2s ease-in-out infinite}
+.seal .hy{color:#8f1217;font-size:64px}
+#opener .to{font-size:14px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+#opener .guest{font-family:"Dancing Script",cursive;font-size:38px;margin:6px 0 26px}
+#opener .btn{background:#f2cf83;color:#7d0f14;border-color:#f2cf83;font-weight:600}
+
+/* hero */
+.hero{background:var(--main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='none' stroke='%23c9973f' stroke-opacity='.18'/%3E%3C/svg%3E");color:#ffeccb;padding:56px 24px 64px}
+.hero::after{content:"";position:absolute;inset:12px;border:1px solid rgba(233,190,110,.55);pointer-events:none}
+.hero .hy{font-size:56px;margin-bottom:10px}
+.hero .eyebrow{letter-spacing:.35em;font-size:12px;text-transform:uppercase}
+.arch{width:78%;max-width:340px;margin:24px auto;border-radius:200px 200px 12px 12px;overflow:hidden;border:4px solid var(--accent);box-shadow:0 0 0 6px rgba(201,151,63,.25)}
+.arch img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 15%}
+.names{font-family:"Dancing Script",cursive;font-size:46px;line-height:1.15;color:#ffe2a3}
+.names .amp{font-size:.7em;color:#fff;padding:0 .25em}
+.hero .date{font-family:"Playfair Display",serif;font-size:22px;letter-spacing:.15em;margin-top:12px}
+
+.ornament{width:180px;height:16px;margin:12px auto;background:linear-gradient(90deg,transparent,var(--accent),transparent) center/100% 1px no-repeat}
+.ornament::after{content:"❖";display:block;color:var(--accent);background:var(--bg);width:28px;margin:-4px auto 0;font-size:14px;line-height:1}
+.families{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;font-size:14px}
+.families .hm{font-size:12px;opacity:.7;margin-top:4px}
+.families h4{text-transform:uppercase;font-family:"Playfair Display",serif;color:var(--main);margin:0 0 6px;font-size:16px;letter-spacing:.1em}
+.couple{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:30px}
+.couple img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 12%;border-radius:12px;border:3px solid var(--accent)}
+.couple .hy{font-size:36px}
+.couple .nm{font-family:"Dancing Script",cursive;font-size:20px;line-height:1.25;color:var(--main);margin-top:8px}
+.invite-to{font-family:"Dancing Script",cursive;font-size:34px;color:var(--main);margin:8px 0}
+.big-date{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px;font-family:"Playfair Display",serif;color:var(--main)}
+.big-date .d{font-size:56px;line-height:1;border-left:1px solid var(--accent);border-right:1px solid var(--accent);padding:0 18px}
+.big-date small{display:block;font-size:14px;letter-spacing:.15em}
+.event{border:1px solid rgba(201,151,63,.5)}
+.cd-box{border:1px solid rgba(201,151,63,.4)}
+.red-band{background:var(--main);color:#ffeccb}
+.red-band h2{color:#ffe2a3}
+.red-band .gift{background:rgba(255,255,255,.08);color:#ffeccb}
+.red-band .gift h4{color:#ffe2a3}
+.red-band .btn{background:#f2cf83;color:#7d0f14;border-color:#f2cf83}
+.quote{font-style:italic;max-width:420px;margin:16px auto 0;opacity:.85}
+</style>
+</head>
+<body>
+<div id="opener">
+  <div class="to">Nous avons l'honneur d'inviter</div>
+  <div class="guest" data-guest="Cher invité"></div>
+  <div class="seal"><span class="hy">囍</span></div>
+  <div style="font-family:'Playfair Display',serif;font-size:20px;letter-spacing:.1em"><span data-w="first.shortName"></span> &amp; <span data-w="second.shortName"></span></div>
+  <div style="margin:4px 0 24px;letter-spacing:.2em" data-date="dots"></div>
+  <button class="btn" data-open>Ouvrir le faire-part</button>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hy">囍</div>
+    <div class="eyebrow">Faire-part de mariage</div>
+    <div class="arch"><img data-w-src="coverPhoto" alt="Photo de mariage"></div>
+    <div class="names"><span data-w="first.shortName"></span><span class="amp">&amp;</span><span data-w="second.shortName"></span></div>
+    <div class="date" data-date="dots"></div>
+  </section>
+
+  <section class="reveal">
+    <h2 style="margin:0">Nous nous marions</h2>
+    <div class="ornament"></div>
+    <div class="families">
+      <div><h4 data-w="first.house"></h4><div class="hm" data-w="first.hometown"></div></div>
+      <div><h4 data-w="second.house"></h4><div class="hm" data-w="second.hometown"></div></div>
+    </div>
+    <p style="margin-top:28px">Nous avons la joie de vous annoncer notre mariage</p>
+    <div class="couple">
+      <div><img data-w-src="first.photo" alt=""><div class="nm" data-w="first.name"></div><small data-w="first.role"></small></div>
+      <div class="hy">囍</div>
+      <div><img data-w-src="second.photo" alt=""><div class="nm" data-w="second.name"></div><small data-w="second.role"></small></div>
+    </div>
+  </section>
+
+  <section class="reveal" style="padding-top:0">
+    <p>Votre présence,</p>
+    <div class="invite-to" data-guest="Cher invité"></div>
+    <p>serait un grand honneur pour nous et nos familles.<br>Le banquet de mariage aura lieu le</p>
+    <div class="big-date">
+      <div><small data-date="weekday"></small><small data-date="time"></small></div>
+      <div class="d" data-date="day"></div>
+      <div><small data-date="monthname"></small><small data-date="year"></small></div>
+    </div>
+    <p style="font-style:italic;opacity:.8" data-w="lunarDate"></p>
+  </section>
+
+  <section style="padding-top:0">
+    <h2>Programme</h2>
+    <div class="ornament"></div>
+    <div id="events"></div>
+  </section>
+
+  <section class="reveal" style="padding-top:0">
+    <h2>Le Grand Jour</h2>
+    <div class="ornament"></div>
+    <div id="calendar"></div>
+    <div id="countdown"></div>
+    <a class="btn btn-ghost btn-sm" data-gcal>+ Ajouter à mon agenda</a>
+  </section>
+
+  <section style="padding-top:0">
+    <h2>Album Photos</h2>
+    <div class="ornament"></div>
+    <div id="album"></div>
+  </section>
+
+  <section class="red-band">
+    <h2>Cadeau de Mariage</h2>
+    <p style="opacity:.85;font-size:14px">Merci du fond du cœur pour votre générosité</p>
+    <div id="gifts"></div>
+  </section>
+
+  <section class="reveal">
+    <h2>Confirmer votre présence</h2>
+    <div class="ornament"></div>
+    <p>Merci de nous confirmer votre venue afin que nous puissions tout préparer au mieux.</p>
+    <a class="btn" data-rsvp>Confirmer &amp; laisser un mot</a>
+    <div id="map"></div>
+  </section>
+
+  <footer>
+    <div class="hy" style="font-size:40px">囍</div>
+    <p class="quote" data-w="quote"></p>
+    <div class="script" style="font-size:32px;color:var(--main);margin-top:16px">Merci de tout cœur !</div>
+  </footer>
+</main>
+<button id="music-btn" hidden aria-label="Musique on/off">♪</button>
+<script src="config.js?v=202612171300"></script>
+<script src="assets/common.js?v=202612171300"></script>
+</body>
+</html>

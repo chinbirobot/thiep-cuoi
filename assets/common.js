@@ -1,6 +1,28 @@
 /* Phần dùng chung cho cả 3 mẫu thiệp. Không cần sửa file này. */
 (function () {
   const W = window.WEDDING;
+  const FR = document.documentElement.lang === "fr";
+  const merge = (t, o) => { for (const k in o) { const v = o[k]; if (v && typeof v === "object" && !Array.isArray(v) && t[k] && typeof t[k] === "object") merge(t[k], v); else t[k] = v; } return t; };
+  if (FR && W.fr) merge(W, W.fr);
+  const T = FR ? {
+    weekdays: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+    months: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    cd: ["Jours", "Heures", "Minutes", "Secondes"],
+    calTitle: (m, y) => `${["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"][m - 1]} ${y}`,
+    calHeads: ["L", "M", "M", "J", "V", "S", "D"],
+    route: "Itinéraire", photo: "Photo de mariage", close: "Fermer", prev: "Photo précédente", next: "Photo suivante",
+    qrPending: "QR code<br>bientôt disponible", copyAcc: "Copier le numéro de compte", copied: "Copié ✓",
+    mapTitle: "Plan d'accès", map: "Plan", gcal: "Mariage", docTitle: "Faire-part de mariage", guest: "Cher invité",
+  } : {
+    weekdays: ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"],
+    months: null,
+    cd: ["Ngày", "Giờ", "Phút", "Giây"],
+    calTitle: (m, y) => `Tháng ${m} / ${y}`,
+    calHeads: ["T2", "T3", "T4", "T5", "T6", "T7", "CN"],
+    route: "Xem chỉ đường", photo: "Ảnh cưới", close: "Đóng", prev: "Ảnh trước", next: "Ảnh sau",
+    qrPending: "Mã QR<br>đang cập nhật", copyAcc: "Sao chép số tài khoản", copied: "Đã sao chép ✓",
+    mapTitle: "Bản đồ", map: "Bản đồ", gcal: "Đám cưới", docTitle: "Thiệp cưới", guest: "Quý khách",
+  };
   /* ---------- Bản nhà trai / nhà gái: ?ben=gai ---------- */
   const params = new URLSearchParams(location.search);
   const ben = params.get("ben") === "gai" ? "gai" : "trai";
@@ -15,7 +37,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad = (n) => String(n).padStart(2, "0");
   const D = new Date(W.date);
-  const WEEKDAYS = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+  const WEEKDAYS = T.weekdays;
 
   /* ---------- Văn bản từ config ---------- */
   $$("[data-w]").forEach((el) => (el.textContent = get(el.dataset.w)));
@@ -27,17 +49,18 @@
     el.textContent =
       f === "day" ? pad(D.getDate()) :
       f === "month" ? pad(D.getMonth() + 1) :
+      f === "monthname" ? (T.months ? T.months[D.getMonth()] : pad(D.getMonth() + 1)) :
       f === "year" ? D.getFullYear() :
       f === "weekday" ? WEEKDAYS[D.getDay()] :
-      f === "time" ? `${pad(D.getHours())}:${pad(D.getMinutes())}` :
+      f === "time" ? `${pad(D.getHours())}${FR ? "h" : ":"}${pad(D.getMinutes())}` :
       f === "dots" ? `${pad(D.getDate())} . ${pad(D.getMonth() + 1)} . ${D.getFullYear()}` :
       `${pad(D.getDate())}/${pad(D.getMonth() + 1)}/${D.getFullYear()}`;
   });
-  document.title = `Thiệp cưới ${W.first.shortName} & ${W.second.shortName}`;
+  document.title = `${T.docTitle} ${W.first.shortName} & ${W.second.shortName}`;
 
   /* ---------- Tên khách mời từ link: ?to=Anh%20Nam ---------- */
   const guest = params.get("to");
-  $$("[data-guest]").forEach((el) => (el.textContent = guest ? guest.trim() : el.dataset.guest || "Quý khách"));
+  $$("[data-guest]").forEach((el) => (el.textContent = guest ? guest.trim() : el.dataset.guest || T.guest));
 
   /* ---------- Mở thiệp (phong bì) ---------- */
   const opener = $("#opener");
@@ -59,7 +82,7 @@
     const tick = () => {
       let s = Math.max(0, Math.floor((D - new Date()) / 1000));
       const v = [Math.floor(s / 86400), Math.floor((s % 86400) / 3600), Math.floor((s % 3600) / 60), s % 60];
-      cd.innerHTML = ["Ngày", "Giờ", "Phút", "Giây"]
+      cd.innerHTML = T.cd
         .map((l, i) => `<div class="cd-box"><b>${i ? pad(v[i]) : v[i]}</b><span>${l}</span></div>`)
         .join("");
     };
@@ -73,8 +96,8 @@
     const y = D.getFullYear(), m = D.getMonth();
     const first = (new Date(y, m, 1).getDay() + 6) % 7; // bắt đầu từ Thứ Hai
     const days = new Date(y, m + 1, 0).getDate();
-    let h = `<div class="cal-title">Tháng ${m + 1} / ${y}</div><div class="cal-grid">`;
-    h += ["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((d) => `<div class="cal-h">${d}</div>`).join("");
+    let h = `<div class="cal-title">${T.calTitle(m + 1, y)}</div><div class="cal-grid">`;
+    h += T.calHeads.map((d) => `<div class="cal-h">${d}</div>`).join("");
     for (let i = 0; i < first; i++) h += "<div></div>";
     for (let d = 1; d <= days; d++) h += `<div class="cal-d${d === D.getDate() ? " is-day" : ""}"><span>${d}</span></div>`;
     cal.innerHTML = h + "</div>";
@@ -91,7 +114,7 @@
           <div class="event-time">${esc(e.time)}</div>
           <div class="event-place">${esc(e.place)}</div>
           <div class="event-addr">${esc(e.address)}</div>
-          ${e.map ? `<a class="btn btn-sm" href="${esc(e.map)}" target="_blank" rel="noopener">Xem chỉ đường</a>` : ""}
+          ${e.map ? `<a class="btn btn-sm" href="${esc(e.map)}" target="_blank" rel="noopener">${T.route}</a>` : ""}
         </article>`
       )
       .join("");
@@ -100,10 +123,10 @@
   /* ---------- Album + xem ảnh lớn ---------- */
   const al = $("#album");
   if (al) {
-    al.innerHTML = W.album.map((src, i) => `<button class="ph reveal" data-i="${i}"><img loading="lazy" src="${esc(src)}" alt="Ảnh cưới ${i + 1}"></button>`).join("");
+    al.innerHTML = W.album.map((src, i) => `<button class="ph reveal" data-i="${i}"><img loading="lazy" src="${esc(src)}" alt="${T.photo} ${i + 1}"></button>`).join("");
     const lb = document.createElement("div");
     lb.className = "lightbox";
-    lb.innerHTML = `<button class="lb-x" aria-label="Đóng">×</button><button class="lb-p" aria-label="Ảnh trước">‹</button><img alt=""><button class="lb-n" aria-label="Ảnh sau">›</button>`;
+    lb.innerHTML = `<button class="lb-x" aria-label="${T.close}">×</button><button class="lb-p" aria-label="${T.prev}">‹</button><img alt=""><button class="lb-n" aria-label="${T.next}">›</button>`;
     document.body.appendChild(lb);
     let cur = 0;
     const show = (i) => { cur = (i + W.album.length) % W.album.length; $("img", lb).src = W.album[cur]; lb.classList.add("on"); };
@@ -131,11 +154,11 @@
       .map((g) => {
         const qr = g.account
           ? `<img class="qr" loading="lazy" alt="Mã QR ${esc(g.label)}" src="https://img.vietqr.io/image/${encodeURIComponent(g.bank)}-${encodeURIComponent(g.account)}-compact2.png?accountName=${encodeURIComponent(g.owner)}&addInfo=${encodeURIComponent("Mung cuoi")}">`
-          : `<div class="qr qr-empty">Mã QR<br>đang cập nhật</div>`;
+          : `<div class="qr qr-empty">${T.qrPending}</div>`;
         return `<div class="gift reveal">
           <h4>${esc(g.label)}</h4>${qr}
           <div class="gift-info"><b>${esc(g.bank)}</b> · ${esc(g.account || "—")}<br>${esc(g.owner)}</div>
-          ${g.account ? `<button class="btn btn-sm" data-copy="${esc(g.account)}">Sao chép số tài khoản</button>` : ""}
+          ${g.account ? `<button class="btn btn-sm" data-copy="${esc(g.account)}">${T.copyAcc}</button>` : ""}
         </div>`;
       })
       .join("");
@@ -144,7 +167,7 @@
     const b = e.target.closest("[data-copy]");
     if (!b) return;
     navigator.clipboard?.writeText(b.dataset.copy);
-    const t = b.textContent; b.textContent = "Đã sao chép ✓"; setTimeout(() => (b.textContent = t), 1500);
+    const t = b.textContent; b.textContent = T.copied; setTimeout(() => (b.textContent = t), 1500);
   });
 
   /* ---------- Xác nhận tham dự ---------- */
@@ -154,7 +177,7 @@
       // chưa có Google Form / số điện thoại: ẩn nút, giữ lại bản đồ
       a.hidden = true;
       a.parentElement.querySelectorAll("p").forEach((x) => (x.hidden = true));
-      const h = a.parentElement.querySelector("h2"); if (h) h.textContent = "Bản đồ";
+      const h = a.parentElement.querySelector("h2"); if (h) h.textContent = T.mapTitle;
       const l = a.parentElement.querySelector(".label"); if (l) l.textContent = "Location";
       return;
     }
@@ -168,13 +191,13 @@
     const f = (d) => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
     const end = new Date(D.getTime() + 3 * 3600e3);
     const main = W.events[W.events.length - 1] || {};
-    a.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Đám cưới ${W.first.shortName} & ${W.second.shortName}`)}&dates=${f(D)}/${f(end)}&location=${encodeURIComponent(main.address || "")}`;
+    a.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${T.gcal} ${W.first.shortName} & ${W.second.shortName}`)}&dates=${f(D)}/${f(end)}&location=${encodeURIComponent(main.address || "")}`;
     a.target = "_blank"; a.rel = "noopener";
   });
 
   /* ---------- Bản đồ ---------- */
   const mp = $("#map");
-  if (mp && W.mapEmbedQuery) mp.innerHTML = `<iframe loading="lazy" title="Bản đồ" src="https://maps.google.com/maps?q=${encodeURIComponent(W.mapEmbedQuery)}&z=15&output=embed"></iframe>`;
+  if (mp && W.mapEmbedQuery) mp.innerHTML = `<iframe loading="lazy" title="${T.map}" src="https://maps.google.com/maps?q=${encodeURIComponent(W.mapEmbedQuery)}&z=15&output=embed"></iframe>`;
 
   /* ---------- Nhạc nền ---------- */
   let audio = null;

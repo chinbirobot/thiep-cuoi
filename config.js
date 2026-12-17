@@ -112,4 +112,35 @@ window.WEDDING = {
   // Xác nhận tham dự: dán link Google Form. Để trống thì nút mở Zalo chú rể;
   // nếu chưa có cả số điện thoại thì mục này tự ẩn.
   rsvpForm: "",
+
+  /* ---------- BẢN TIẾNG PHÁP: mau-1-francais.html (gửi bạn bên Pháp) ---------- */
+  fr: {
+    groom: { role: "Le marié", house: "Famille du marié", hometown: "Vĩnh Phúc, province de Phú Thọ, Vietnam" },
+    bride: { role: "La mariée", house: "Famille de la mariée", hometown: "Linh Sơn, province de Thái Nguyên, Vietnam" },
+    sides: {
+      trai: {
+        lunarDate: "Soit le 19e jour du 11e mois lunaire de l'année du Cheval (Bính Ngọ)",
+        ceremony: "Cérémonie de mariage",
+        events: [
+          {
+            title: "Cérémonie de mariage",
+            side: "Famille du marié",
+            time: "10h30 — dimanche 27 décembre 2026",
+            place: "Au domicile de la famille du marié",
+            address: "Quartier Gò Nọi, Vĩnh Phúc, province de Phú Thọ, Vietnam",
+            map: "https://maps.app.goo.gl/PH1pHWqwh9rn44dg9",
+          },
+          {
+            title: "Banquet de mariage",
+            side: "Famille du marié",
+            time: "11h00 — dimanche 27 décembre 2026",
+            place: "Quartier Gò Nọi",
+            address: "Vĩnh Phúc, province de Phú Thọ, Vietnam",
+            map: "https://maps.app.goo.gl/PH1pHWqwh9rn44dg9",
+          },
+        ],
+      },
+    },
+    quote: "Votre présence est le plus beau des cadeaux pour nous.",
+  },
 };

@@ -78,3 +78,7 @@ Ghi chú: mỗi file nặng khoảng 2,5 MB. Nếu có thêm nhạc mp3 thì nh�
 - **Xác nhận tham dự và lời chúc:** vào Google Forms, tạo form có các câu Họ tên, Có tham dự không, Số người, Lời chúc. Bấm *Gửi → biểu tượng link*, chép link rồi dán vào `rsvpForm` trong config. Câu trả lời sẽ tự gom vào Google Sheets. Nếu để trống, nút này sẽ mở Zalo của chú rể.
 - **Nhạc nền:** chép file mp3 vào thư mục `music/` rồi ghi `music: "music/ten-bai.mp3"` trong config.
 - **Ảnh xem trước khi gửi link qua Zalo/Facebook:** sau khi có địa chỉ web, mở từng file mẫu, tìm dòng `og:image` và sửa `images/cover.jpg` thành link đầy đủ, ví dụ `https://abc123.netlify.app/images/cover.jpg`.
+
+## Bản tiếng Pháp (17/12/2026)
+
+`mau-1-francais.html` là mẫu 1 bằng tiếng Pháp để gửi bạn bên Pháp, luôn là bản nhà trai (CN 27/12/2026). Chữ tiếng Pháp nằm trong mục `fr` của `config.js`. Link mời có tên: `mau-1-francais.html?to=Romaric%20Tamou`.
